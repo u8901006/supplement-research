@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Supplement Research &middot; 營養補充劑研究日報 &middot; 2026年12月20日</title>
+<meta name="description" content="2026年12月20日 營養補充劑研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 32px; animation: fadeUp 0.5s ease 0.4s both; }
+  .links-grid { display: flex; flex-direction: column; gap: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">💊</div>
+    <div class="header-text">
+      <h1>Supplement Research &middot; 營養補充劑研究日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月20日</span>
+        <span class="badge badge-count">📊 41 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日研究以腸腦軸、營養干預及神經影像為核心，顯示益生菌、維生素D、黃酮類化合物及飲食模式對憂鬱、焦慮及神經退行性風險具有調節作用，臨床實用性從機制探索到具體治療方案漸漸增多。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Psychobiotics for anxiety and depressive symptoms in adults: a systematic review and meta-analysis of randomized controlled trials with a synthesis of microbial, metabolic and immune outcomes.</h3>
+          <p class="journal-source">Psychopharmacology (Berlin) &middot; Psychobiotics for anxiety and depressive symptoms in adults: a systematic review and meta-analysis of randomized controlled trials with a synthesis of microbial, metabolic and immune outcomes.</p>
+          <p>Psychobiotic interventions may exert modest beneficial effects on anxiety symptoms (approx. 1.5 HADS-A points reduction), but evidence for depressive symptoms remains very uncertain; effects likely linked to microbial function rather than taxonomic changes.</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Adults with validated anxiety and/or depressive outcomes</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Probiotics, prebiotics, synbiotics, or postbiotics</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Placebo or standard care</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Anxiety and depressive symptom scores; microbial metabolites and inflammatory markers</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">益生菌</span><span class="tag">腸腦軸</span><span class="tag">系統複審</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>A precision acetate-producing probiotic alters brain metabolism, reduces neuroinflammation, and modifies brain gene expression in pre-symptomatic APOE4 mice.</h3>
+          <p class="journal-source">Molecular Psychiatry &middot; A precision acetate-producing probiotic alters brain metabolism, reduces neuroinflammation, and modifies brain gene expression in pre-symptomatic APOE4 mice.</p>
+          <p>Precision probiotic supplementation with acetate-producing Bifidobacterium animalis enriched beneficial gut taxa, altered brain TCA metabolites, reduced microglial reactivity, and modulated hippocampal/prefrontal cortical gene expression in pre-symptomatic APOE4 mice, supporting a gut-derived acetate pathway in AD risk reduction.</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Pre-symptomatic APOE4 mice (Alzheimer's disease risk model)</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Acetate-producing probiotic strain Bifidobacterium animalis subsp. lactis ATCC 27536</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">APOE3 mice or vehicle treatment</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Brain metabolite profiles, microglial reactivity, excitatory/inhibitory neuron gene expression</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">腸腦軸</span><span class="tag">氧化壓力</span><span class="tag">微生物體</span><span class="tag">APOE4</span><span class="tag">精準營養</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🌿</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Higher daily dietary quercetin intake attenuated the association between blood cadmium and depressive symptom risk: a NHANES-based cross-sectional study and animal experimental validation.</h3>
+          <p class="journal-source">Environmental Health Perspectives &middot; Higher daily dietary quercetin intake attenuated the association between blood cadmium and depressive symptom risk: a NHANES-based cross-sectional study and animal experimental validation.</p>
+          <p>Higher dietary quercetin intake was associated with reduced risk of cadmium-related depressive symptoms in humans and alleviated Cd-induced anxiety/depressive behaviors and spatial memory deficits in rats via NF-κB/NLRP3 signaling modulation and elemental homeostasis restoration.</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Adults from NHANES dataset with blood cadmium exposure</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Higher daily dietary quercetin intake</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Lower quercetin intake</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Depressive symptoms; metallomic and biochemical markers in prefrontal cortex</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">重金屬毒性</span><span class="tag">黃酮類</span><span class="tag">抗氧化</span><span class="tag">代謝精神醫學</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">☀️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Vitamin D and mental health: a translational focus on substance use, mood and anxiety disorders.</h3>
+          <p class="journal-source">Nutrients &middot; Vitamin D and mental health: a translational focus on substance use, mood and anxiety disorders.</p>
+          <p>Vitamin D deficit correlates with negative emotional symptoms in substance use, mood and anxiety disorders; both clinical and preclinical data suggest supplementation benefits, though underlying molecular mechanisms require further elucidation.</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Patients with substance use, mood, and anxiety disorders</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Vitamin D supplementation</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Placebo or standard care</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Emotional symptom severity; clinical and preclinical outcomes</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">維生素D</span><span class="tag">情緒障礙</span><span class="tag">物質使用障礙</span><span class="tag">代謝精神醫學</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🥗</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Mood status, eating behavior, and dietary intake among vegetarians and omnivores.</h3>
+          <p class="journal-source">Nutrients &middot; Mood status, eating behavior, and dietary intake among vegetarians and omnivores.</p>
+          <p>Vegetarians demonstrated lower likelihood of depression (OR 0.42) and anxiety (OR 0.28) compared to omnivores; reported reduced hunger and satiety indices; however, lower intake of protein, vitamin B12, vitamin D, and other micronutrients was observed.</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Adults (140 omnivores, 70 vegetarians)</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Vegetarian dietary pattern</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Omnivorous dietary pattern</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Depression, anxiety, stress scores; eating behaviors; macro- and micronutrient intake</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">飲食模式</span><span class="tag">腸腦軸</span><span class="tag">微量元素</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">📋</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>Effects of dietary supplements on tic disorders: protocol for a systematic review and network meta-analysis.</h3>
+          <p class="journal-source">BMJ Open &middot; Effects of dietary supplements on tic disorders: protocol for a systematic review and network meta-analysis.</p>
+          <p>This protocol aims to systematically review and synthesize evidence on the efficacy and safety of different dietary supplements for treating tic disorders, utilizing network meta-analysis to rank treatments and assess overall certainty of evidence.</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Patients with tic disorders meeting DSM or ICD criteria</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Any dietary supplement</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Placebo, no treatment, or active control</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Change in Yale Global Tic Severity Scale total score; clinical response rate; adverse events</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">強迫症</span><span class="tag">飲食補充</span><span class="tag">系統複審</span><span class="tag">網路複審</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">📉</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>Resting frontal alpha asymmetry and alpha peak frequency do not predict depressive symptoms over 13 years: A preregistered test in community-dwelling adults.</h3>
+          <p class="journal-source">Journal of Affective Disorders &middot; Resting frontal alpha asymmetry and alpha peak frequency do not predict depressive symptoms over 13 years: A preregistered test in community-dwelling adults.</p>
+          <p>Neither resting frontal alpha asymmetry nor alpha peak frequency was prospectively linked to 12-year CES-D scores; Bayes factors favored covariate-only models, suggesting these EEG markers are not scalable for depression risk stratification.</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Community-dwelling adults (N=319) followed for ~12 years</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Baseline EEG measurement of frontal asymmetry and alpha peak frequency</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Prospective depressive symptom trajectories</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Longitudinal CES-D scores at ~12-year follow-up</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">腦電波</span><span class="tag">預測標記</span><span class="tag">流行病學</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Recent advances in imaging informed precision neuromodulation.</h3>
+          <p class="journal-source"></p>
+          <p>Brain imaging transforms neuromodulation into a precision therapy by delineating psychiatric circuitry, revealing interindividual network differences, and enabling millimeter-precision person-specific stimulation targets.</p>
+          <div class="card-footer">
+            <span class="tag">神經科學</span><span class="tag">精神神經影像</span><span class="tag">精準神經調節</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>From nature to photodynamic therapy: A comprehensive review of plant photosensitizers against fungal pathogens.</h3>
+          <p class="journal-source"></p>
+          <p>Plant-derived photosensitizers exhibit light-activated antifungal activity against diverse fungal taxa; five major compound classes organized by structure and target, with potential for clinical and agricultural applications.</p>
+          <div class="card-footer">
+            <span class="tag">光動力療法</span><span class="tag">抗真菌</span><span class="tag">天然化合物</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Ficinase from Ficus carica latex directly degrades fibrin and drives plasminogen-independent thrombolysis.</h3>
+          <p class="journal-source"></p>
+          <p>Ficinase, a protease from fig latex, directly degrades crosslinked fibrin independent of plasminogen, offering a novel thrombolytic mechanism with minimal hemodynamic effects in vivo.</p>
+          <div class="card-footer">
+            <span class="tag">凝血</span><span class="tag">纖維蛋白降解</span><span class="tag">植物酵素</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Natural naphthoquinone disrupts respiratory chain iron-sulfur clusters to restore colistin susceptibility.</h3>
+          <p class="journal-source"></p>
+          <p>Acetylshikonin from Arnebia euchroma disrupts respiratory chain Fe-S clusters, causing Fe2+ accumulation and ferroptosis-like cell death, thereby restoring colistin susceptibility in resistant Gram-negative bacteria.</p>
+          <div class="card-footer">
+            <span class="tag">抗生素耐藥</span><span class="tag">氧化壓力</span><span class="tag">奈萘醌</span><span class="tag"> ferroptosis</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Heated tobacco product use and depressive symptoms: findings from the Japan epidemiology collaboration on occupational health study.</h3>
+          <p class="journal-source"></p>
+          <p>Exclusive HTP use was associated with higher prevalence of depressive symptoms (PR 1.12) compared to never smokers, with dose-response relationship; dual use and exclusive smoking also showed elevated but non-significant risks.</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">加熱型電子菸</span><span class="tag">流行病學</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💔</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Moment-to-moment expression of a neural signature of deceased-related attention predicts grief trajectories one year later in suicide bereavement.</h3>
+          <p class="journal-source"></p>
+          <p>Oscillation of deceased-related attention during mind-wandering was associated with clinical improvement one year later; non-oscillators showed poorer grief trajectories, suggesting attention flexibility is adaptive in grief resolution.</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">悲傷</span><span class="tag">神經解碼</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📱</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Early ADHD symptoms and autistic traits moderate within-person associations between problematic social media use and adolescent psychopathology.</h3>
+          <p class="journal-source"></p>
+          <p>Higher levels of early ADHD symptoms and autistic traits strengthened within-person links between problematic social media use and subsequent internalizing/externalizing symptoms, highlighting vulnerability markers for digital mental health interventions.</p>
+          <div class="card-footer">
+            <span class="tag">ADHD</span><span class="tag">自閉症</span><span class="tag">社交媒體</span><span class="tag">青少年心理</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Sex differences in suicide rate changes by reason among young people in Japan, 2018-2021.</h3>
+          <p class="journal-source"></p>
+          <p>Suicide rates increased more among females for family-related, school-related, and other problems during/after COVID-19; school-related reasons showed the most consistent female-to-male difference, indicating sex-specific prevention needs.</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">性別差異</span><span class="tag">流行病學</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Clozapine use in a naturalistic first-episode psychosis (FEP) cohort: Insights from real-world clinical practice over a 2-year follow-up.</h3>
+          <p class="journal-source"></p>
+          <p>Clozapine use increased from 5.2% at baseline to 8.9% at 2-year in FEP patients; treated patients consistently had higher hospitalization rates and antipsychotic doses, indicating more complex illness history.</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">克洛硫平</span><span class="tag">第一發病精神病</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Neural and transcriptomic correlates of interpersonal dysfunction in major depressive disorder.</h3>
+          <p class="journal-source"></p>
+          <p>MDD patients with poorer interpersonal functioning showed lower left SMA ReHo and stronger left MOG-IOG functional connectivity; brain patterns involving occipital and motor regions correlate with symptom severity.</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">腦功能</span><span class="tag">神經影像</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Psychoticism as an externalizing personality phenotype in first-episode depressed children and adolescents: a cross-sectional study.</h3>
+          <p class="journal-source"></p>
+          <p>Psychoticism dimension was independently associated with hostility and paranoid ideation beyond depression severity, delineating an externalizing dimension distinct from neuroticism-internalizing route in depressed youth.</p>
+          <div class="card-footer">
+            <span class="tag">兒少精神醫學</span><span class="tag">人格特質</span><span class="tag">外顯性症狀</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Knowledge and attitudes toward psychedelic-assisted psychotherapy among French patients with psychiatric and substance use disorders.</h3>
+          <p class="journal-source"></p>
+          <p>44% of patients had no knowledge of therapeutic psychedelic use; 51% did not consider PAT useful; 59% believed it could worsen psychiatric disorders, highlighting need for improved education and set-setting awareness.</p>
+          <div class="card-footer">
+            <span class="tag">心理治療</span><span class="tag">迷幻藥輔助治療</span><span class="tag">患者認知</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧒</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Exploring morbidity and hopelessness among youth in Canada.</h3>
+          <p class="journal-source"></p>
+          <p>Hopelessness was reported by 26.2% of youth, most prevalent among those with mental illness (75.3% for mood disorders) and multimorbidity; mental illness and multimorbidity significantly increased odds of hopelessness.</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag"> hopelessness</span><span class="tag">青少年心理</span><span class="tag">多重慢性病</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚨</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Proportion, characteristics, and outcome of patients who do not receive psychiatric treatment after a suicide attempt: a Danish nationwide register-based cohort study.</h3>
+          <p class="journal-source"></p>
+          <p>42.4% of suicide attempts did not receive psychiatric treatment within two weeks; untreated attempts had markedly elevated suicide rates (129 per 100,000 person-years) versus treated (397) and general population (13.7), indicating gaps in follow-up care.</p>
+          <div class="card-footer">
+            <span class="tag">自殺防治</span><span class="tag">精神治療</span><span class="tag">登記研究</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Proteome-wide genetic analysis identifies ATF6B as a mediator of IL-6 inhibition on neuroticism.</h3>
+          <p class="journal-source"></p>
+          <p>Genetically predicted lower CRP (proxy for IL-6 inhibition) associated with lower neuroticism; ATF6B identified as the only shared protein mediator across three phenotypes in proteome-wide MR analysis.</p>
+          <div class="card-footer">
+            <span class="tag">神經精神遺傳學</span><span class="tag">IL-6</span><span class="tag">神經質</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Associations of childhood trauma patterns with antidepressant treatment outcomes in major depressive disorder: A prospective cohort study.</h3>
+          <p class="journal-source"></p>
+          <p>Childhood trauma patterns significantly moderated antidepressant persistence and 12-week outcome differences; pattern 2 showed between-class differences in PHQ-9 and SDS scores, suggesting trauma-informed prescribing may improve outcomes.</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">童年創傷</span><span class="tag">抗憂藥治療</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌐</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Network mapping of rumination-related brain abnormalities: A functional connectivity network mapping study.</h3>
+          <p class="journal-source"></p>
+          <p>Rumination-related functional abnormalities converged predominantly on the default mode network (DMN), with additional contributions from frontoparietal and attention networks; structural findings less reproducible.</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">沉思</span><span class="tag">腦網絡映射</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Diet and Gut Microbiome Interventions Versus Placebo, Usual Care, or Active Comparators for Bowl and Neurological Outcomes in Parkinson and Alzheimer Disease: A Narrative Review.</h3>
+          <p class="journal-source"></p>
+          <p>Dietary and gut microbiome interventions showed limited and inconsistent benefits for bowel and neurological outcomes in PD and AD; adequate nutrition and GI symptom relief remain immediate clinical priorities.</p>
+          <div class="card-footer">
+            <span class="tag">腸腦軸</span><span class="tag">帕金森</span><span class="tag">阿茲海默</span><span class="tag">營養介入</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍇</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Resveratrol attenuates methylglyoxal-driven carbonyl stress and behavioral abnormalities in a schizophrenia-related mouse model.</h3>
+          <p class="journal-source"></p>
+          <p>Resveratrol reduced MGO accumulation, promoted Nrf2 nuclear translocation, attenuated oxidative damage, and improved prepulse inhibition deficits in Glo1/Vit B6-deficient schizophrenia model mice.</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">黃酮類</span><span class="tag">羥基脂質醛</span><span class="tag">氧化應激</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Associations between corticolimbic glutamatergic metabolites and functional connectivity in people at clinical high-risk for psychosis.</h3>
+          <p class="journal-source"></p>
+          <p>CHR-P individuals showed significant negative interactions between ACC Glx and NAC-amygdala/hippocampal FC, suggesting altered glutamate-connectivity relationships even before psychosis onset.</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">臨床高危</span><span class="tag">谷氨酸</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Simvastatin Alleviates Methamphetamine-Induced Affective-Like Behaviors via Hippocampal Neuroprotection.</h3>
+          <p class="journal-source"></p>
+          <p>Simvastatin (especially 20 mg/kg) improved METH-induced anxiety/depressive behaviors, restored hippocampal antioxidant defenses, and reduced microglial activation and apoptotic markers, suggesting adjunctive potential for METH-associated affective disturbances.</p>
+          <div class="card-footer">
+            <span class="tag">安非他命</span><span class="tag">他汀類</span><span class="tag">神經保護</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Activatable NIR-II Imaging-Guided Sono-Immunotherapy Reprograms Lactate and Metal Homeostasis for Glioblastoma Treatment.</h3>
+          <p class="journal-source"></p>
+          <p>An activatable NIR-II sono-immunotherapy platform co-delivers GSH-responsive sonosensitizer and syrosingopine to simultaneously enable tumor imaging, oxidative therapy, lactate metabolism intervention, and immune remodeling for glioblastoma treatment.</p>
+          <div class="card-footer">
+            <span class="tag">腦膠芽腫</span><span class="tag">免疫治療</span><span class="tag">超音波治療</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The role of microglial CX3CR1 in schizophrenia-related sensorimotor gating deficits.</h3>
+          <p class="journal-source"></p>
+          <p>CX3CR1 knockdown attenuated prepulse inhibition deficits, microglial activation, and abnormal mPFC neuronal activity in social isolation mice, suggesting CX3CR1 as a potential target for improving schizophrenia cognitive dysfunction.</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">微胶质</span><span class="tag">感官運動抑制</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>mGluR5-dependent synaptic and microglial alterations in the nucleus accumbens contribute to depressive-like behaviors in diabetes-associated depression.</h3>
+          <p class="journal-source"></p>
+          <p>Diabetes-associated depression rats showed elevated NAc mGluR5, reduced PSD-95, increased complement C1q/C3, and enhanced microglial activation; mGluR5 knockdown alleviated behavioral and synaptic deficits.</p>
+          <div class="card-footer">
+            <span class="tag">糖尿病</span><span class="tag">憂鬱症</span><span class="tag">核核心複合體</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>A prostate-specific membrane antigen-targeted nanoplatform for synergistic prostate cancer therapy through androgen receptor transcriptional repression and self-reinforcing chemodynamic pathway.</h3>
+          <p class="journal-source"></p>
+          <p>MnS-GUL-CB839 (MGC) nanoplatform achieves targeted AR and AR-V7 downregulation, reverses glutamine dependence, and enables self-enhanced CDT for PCa therapy via combined AR suppression and Fenton-like reaction amplification.</p>
+          <div class="card-footer">
+            <span class="tag">前列腺癌</span><span class="tag">納米載體</span><span class="tag">安德生受體</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">♀️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Clinical Manifestations and Long-Term Outcomes of Celiac Disease According to Sex: A Retrospective Study.</h3>
+          <p class="journal-source"></p>
+          <p>Female CD patients had higher risks of depression, anxiety, osteoporosis, vitamin D deficiency, and arthropathy; males had higher risks of GI malignancies, cardiovascular events, and mortality, supporting sex-informed surveillance.</p>
+          <div class="card-footer">
+            <span class="tag">乳糜瀉</span><span class="tag">性別差異</span><span class="tag">精神症狀</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Vitamin D insufficiency as a nutritional stress amplifier: an evidence-weighted framework for adaptive reserve under exercise and energy-deficit stress.</h3>
+          <p class="journal-source"></p>
+          <p>Vitamin D insufficiency may function as a nutritional stress amplifier that narrows adaptive reserve when mechanical, energetic, endocrine, inflammatory, and neuroendocrine stressors converge; strongest evidence from mineral homeostasis axis.</p>
+          <div class="card-footer">
+            <span class="tag">維生素D</span><span class="tag">運動壓力</span><span class="tag">能量缺乏</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍂</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Genetic and environmental predictors of seasonality and seasonal affective disorder in individuals with depression.</h3>
+          <p class="journal-source"></p>
+          <p>SAD positively associated with latitude; nominal gene-environment interactions with chronotype; general seasonality linked to psychiatric genetic risk, vitamin D levels, and educational attainment.</p>
+          <div class="card-footer">
+            <span class="tag">季節性情感障礙</span><span class="tag">latitude</span><span class="tag">遺傳風險</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Brain functional mediation of vitamin D and development in children with autism spectrum disorder.</h3>
+          <p class="journal-source"></p>
+          <p>Children with ASD had lower serum 25(OH)D; higher levels associated with better CARS scores and developmental outcomes; ReHo in lingual/fusiform gyri mediated vitamin D-development relationships.</p>
+          <div class="card-footer">
+            <span class="tag">自閉症</span><span class="tag">維生素D</span><span class="tag">腦功能</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Gut microbiota composition in adolescents with ADHD: associations with fatty acid and micronutrient intakes.</h3>
+          <p class="journal-source"></p>
+          <p>Adolescents with ADHD showed nominal gut microbiota differences; Peptostreptococcales positively associated with omega-3s; various nutrients nominally linked to specific taxa, highlighting nutrition-microbiome interactions in ADHD.</p>
+          <div class="card-footer">
+            <span class="tag">ADHD</span><span class="tag">腸微生物</span><span class="tag">ω-3脂肪酸</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>β-Methylamino-l-alanine (BMAA) induces a pre-senescent state in human neurons that is attenuated by Withanone.</h3>
+          <p class="journal-source"></p>
+          <p>Low-dose BMAA exposure induced genomic stress markers (γH2A.X, H3K9me2) without full senescence; Withanone from Ashwagandha attenuated BMAA-induced DNA damage, suggesting neuroprotective potential against chronic cyanobacterial exposure.</p>
+          <div class="card-footer">
+            <span class="tag">β-MAM</span><span class="tag">沉澱</span><span class="tag">Withanone</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌸</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Therapeutic Prospects of Natural Products in Ovarian Cancer Prevention and Treatment.</h3>
+          <p class="journal-source"></p>
+          <p>Natural compounds (curcumin, resveratrol, EGCG, quercetin, etc.) exhibit anticancer properties via apoptosis induction, angiogenesis inhibition, signaling modulation, and drug resistance reversal, with potential as adjuncts to standard chemotherapy.</p>
+          <div class="card-footer">
+            <span class="tag">卵巢癌</span><span class="tag">天然產物</span><span class="tag">化學預防</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>GSH-Responsive Self-Assembled Nanoparticles Based on Hyaluronic Acid Derivatives and Curcumin-Copper Complexes for Cuproptosis-Promoted Breast Cancer Therapy.</h3>
+          <p class="journal-source"></p>
+          <p>HMCC NPs deplete intracellular GSH, release copper ions and complexes to induce cuproptosis and ROS generation, showing potent anti-tumor effects in 4T1 breast cancer models with favorable biosafety.</p>
+          <div class="card-footer">
+            <span class="tag">乳腺癌</span><span class="tag">杯狀死亡</span><span class="tag">納米藥物</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Postformation Salting-Out Programs Compartmentalized Pickering Emulgels.</h3>
+          <p class="journal-source"></p>
+          <p>Citrate-triggered salting-out reorganizes preformed Pickering emulgels into hierarchically compartmentalized architecture, improving mechanical strength, cargo retention, and release profiles for drug delivery applications.</p>
+          <div class="card-footer">
+            <span class="tag">緩釋系統</span><span class="tag">乾絡凝膠</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">15</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">腸腦軸</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:80%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">維生素D</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:53%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">焦慮症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:47%"></div></div>
+              <span class="topic-count">7</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">精神分裂症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">益生菌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">ADHD</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">自閉症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:27%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">抗性菌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">自然產物</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">腸腦軸</span><span class="keyword">維生素D</span><span class="keyword">益生菌</span><span class="keyword">憂鬱症</span><span class="keyword">焦慮症</span><span class="keyword">納米藥物</span><span class="keyword">氧化壓力</span><span class="keyword">精神藥理學</span></div></div>
+
+  <div class="links-banner">
+    <div class="links-grid">
+      <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+        <span class="link-icon">🏥</span>
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+        <span class="link-icon">📧</span>
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+        <span class="link-icon">☕</span>
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/supplement-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
