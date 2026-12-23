@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Supplement Research &middot; 營養補充劑研究日報 &middot; 2026年12月23日</title>
+<meta name="description" content="2026年12月23日 營養補充劑研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 32px; animation: fadeUp 0.5s ease 0.4s both; }
+  .links-grid { display: flex; flex-direction: column; gap: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">💊</div>
+    <div class="header-text">
+      <h1>Supplement Research &middot; 營養補充劑研究日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月23日</span>
+        <span class="badge badge-count">📊 44 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於「營養補充劑在精神醫學治療中的機制探索」與「替代治療手段」。主要亮點包括：1) 營養代謝與精神疾病（如抑鬱、精神分裂症）之間的分子機制（抗氧化、腦能代謝）；2) 特定天然化合物（如磷乙醇胺、槲皮素、苦参内酯）透過特定受體或信號通路（PPARδ、Nrf2、cGAS-STING）發揮抗炎、抗氧化及改善行為成效；3) 腸腦軸在精神疾病中的核心角色，涵蓋微生物群調節、代謝物產生（胆汁酸、五酰基二胺）以及對情緒行為的影響。這反映了精神醫學研究向「分子機制導向」與「生活方式介入」雙軛發展的趨勢。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Phosphoethanolamine prevents chronic stress-induced systemic inflammation and vascular leakage, leading to antidepressant-like effects in male mice.</h3>
+          <p class="journal-source">期刊名 &middot; Phosphoethanolamine prevents chronic stress-induced systemic inflammation and vascular leakage, leading to antidepressant-like effects in male mice.</p>
+          <p>磷乙醇胺（PEA）透過抑制骨髓、脾及腦部中性粒細胞動員，減少血管通透性，並透過PPARδ信號通路發揮抗憂鬱效果，展現出作為新型抗憂鬱劑的潛力。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">患有慢性壓力誘導行為變化的男性小鼠模型</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">系統給予磷乙醇胺（PEA）</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">模型對照組</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">抑制中性粒細胞動員、減少血管漏脫、改善行為困擾，具抗憂鬱效果</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">營養補充劑</span><span class="tag">PPARδ</span><span class="tag">慢性壓力</span><span class="tag">腦-腸軸</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">⚕️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Resveratrol attenuates methylglyoxal-driven carbonyl stress and behavioral abnormalities in a schizophrenia-related mouse model.</h3>
+          <p class="journal-source">期刊名 &middot; Resveratrol attenuates methylglyoxal-driven carbonyl stress and behavioral abnormalities in a schizophrenia-related mouse model.</p>
+          <p>Resveratrol透過降低甲基醛水平、啟動Nrf2通路、增加谷胱甘肽並改善預ulse抑制，緩解羥基脫氧核糖核酸酶缺乏小鼠的羰基應激與精神分裂症相關行為缺陷。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Glo1缺乏/維生素B6缺乏誘導的羰基壓力精神分裂症小鼠模型</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Resveratrol (resveratrol) 處理</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">車 organisations</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">降低大腦甲醛、MG-H1水平、抗氧化、改善預ulse抑制 (PPI) 劑量</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">抗氧化劑</span><span class="tag">Resveratrol</span><span class="tag">羰基壓力</span><span class="tag">Nrf2</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🦠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>A precision acetate-producing probiotic alters brain metabolism, reduces neuroinflammation, and modifies brain gene expression in pre-symptomatic APOE4 mice.</h3>
+          <p class="journal-source">期刊名 &middot; A precision acetate-producing probiotic alters brain metabolism, reduces neuroinflammation, and modifies brain gene expression in pre-symptomatic APOE4 mice.</p>
+          <p>精準益生菌（乳桿菌動物is ATCC 27536）透過豐富腸道乳桿菌、改善腦代謝（TCA循環）、降低微胶質反應，並在預症狀APOE4小鼠中調節基因表現，顯示潛力可延緩阿茲海默病風險。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">預症狀APOE4轉genic小鼠（阿茲海默病遺傳風險模型）</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">益生菌干預（乳桿菌動物is ATCC 27536）</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無處理對照組</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">豐富益生菌、改善腦代謝、減少神經炎症、調節興奮/抑制神經元基因表現</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">腸腦軸</span><span class="tag">益生菌</span><span class="tag">APOE4</span><span class="tag">阿茲海默病</span><span class="tag">脂肪酸代謝</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🌿</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Costunolide orchestrates a gut bacteria-driven BSH-UBA-FXR signaling cascade to preserve the mucosal stem cell niche in irinotecan-induced intestinal mucositis.</h3>
+          <p class="journal-source">期刊名 &middot; Costunolide orchestrates a gut bacteria-driven BSH-UBA-FXR signaling cascade to preserve the mucosal stem cell niche in irinotecan-induced intestinal mucositis.</p>
+          <p>Costunolide透過豐益有益腸細菌（Lactobacillus johnsonii、reuteri），恢復胆汁鹼轉酶活性，增加 unconjugated bile acids，啟動FXR信號，保護腸上皮乾細胞小區，緩解化療誘導腸炎。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">大腸癌小鼠模型（CT26）</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">口服Costunolide</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">恢復乙醯膽鹼轉酶、 unconjugated bile acids、FXR激活、腸上皮乾細胞保護</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">腸腦軸</span><span class="tag">益生菌</span><span class="tag">胆汁酸</span><span class="tag">FXR</span><span class="tag">腸炎</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">⚠️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Acute Onset Psychotic-Like Symptoms Following Garcinia cambogia Use: A Case Report.</h3>
+          <p class="journal-source">期刊名 &middot; Acute Onset Psychotic-Like Symptoms Following Garcinia cambogia Use: A Case Report.</p>
+          <p>個案報告指出Garcinia cambogia補充劑可能誘發急性精神病樣症狀，臨床醫生在評估急性精神科病例時應常規詢問膳食補充劑使用史。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">45歲婦女，焦慮症病史</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Garcinia cambogia weight-loss supplement</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未使用補充劑前</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">發生焦慮、知覺扭曲、短暫精神病症狀，隨補充劑中止及治療後快速痊癒</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">安全/交互作用</span><span class="tag">個案報告</span><span class="tag">Garcinia cambogia</span><span class="tag">藥物交互作用</span><span class="tag">急性精神症狀</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">💪</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Vitamin D insufficiency as a nutritional stress amplifier: an evidence-weighted framework for adaptive reserve under exercise and energy-deficit stress.</h3>
+          <p class="journal-source">期刊名 &middot; Vitamin D insufficiency as a nutritional stress amplifier: an evidence-weighted framework for adaptive reserve under exercise and energy-deficit stress.</p>
+          <p>提出維生素D不足作為一種情境性的營餉壓力放大器，窄窄適應儲備，特別在高能量消耗、低可得性狀態下，強調維生素D在骨代謝與壓緩備之中的關鍵角色。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">運動與能量缺乏情境下的個體</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">維生素D狀態分析（作為壓力放大器）</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">足夠維生素D狀態</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">確認維生素D在骨質重塑、肌肉修復、抗氧化與應激緩備中的調節役</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">維生素D</span><span class="tag">代謝精神醫學</span><span class="tag">能量相對缺乏</span><span class="tag">運動營養</span><span class="tag">骨代謝</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+<div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Effects of probiotics/synbiotic interventions on cognitive dysfunction in Alzheimer's or MCI: A systematic review and meta-analysis of randomized controlled trials.</h3>
+          <p class="journal-source">期刊名 &middot; Effects of probiotics/synbiotic interventions on cognitive dysfunction in Alzheimer's or MCI: A systematic review and meta-analysis of randomized controlled trials.</p>
+          <p>益生菌/協同干預與認知功能改善顯示出可能的效果（SMD=0.50），雖然證據等級極低，但作為認知衰減的輔助干預值得持續關注。</p>
+          <div class="pico-grid">
+            <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">阿茲海默病或輕度認知障礙（MCI）患者</span></div>
+            <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">益生菌或協同劑</span></div>
+            <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑或常規照護</span></div>
+            <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知功能標準化平均差（SMD=0.50），指向認知功能可能改善</span></div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">益生菌</span><span class="tag">認知功能</span><span class="tag">阿茲海默病</span><span class="tag">MCI</span><span class="tag">系統評論</span>
+            <a href="#" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The Challenge of Early Identification of Treatment Resistance in Schizophrenia.</h3>
+          <p class="journal-source"></p>
+          <p>探討精神分裂症治療耐藥性早期識別的臨床挑戰。</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">治療耐藥性</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🚫</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Cannabis Use and Onset of Psychosis: When and Who?</h3>
+          <p class="journal-source"></p>
+          <p>探討大麻使用與精神病發病之間的關聯與時間因素。</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">大麻</span><span class="tag">精神病風險</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Methylazoxymethanol Acetate Model and the Post-D2 Era: Complex Models for the Next Generation of Antipsychotics.</h3>
+          <p class="journal-source"></p>
+          <p>介紹新一代抗精神病藥物開發的複雜動物模型。</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">模型研究</span><span class="tag">藥物開發</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Clozapine-induced neutropenia is associated with a distinct autoantibody repertoire.</h3>
+          <p class="journal-source"></p>
+          <p>探討克洛扎平誘發中性粒細胞減少與特異性自抗體之間的關聯，以預測風險。</p>
+          <div class="card-footer">
+            <span class="tag">安全/交互作用</span><span class="tag">克洛扎平</span><span class="tag">中性粒細胞減少</span><span class="tag">自抗體</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Phosphoethanolamine prevents chronic stress-induced systemic inflammation and vascular leakage, leading to antidepressant-like effects in male mice.</h3>
+          <p class="journal-source"></p>
+          <p>磷乙醇胺（PEA）透過抑制骨髓、脾及腦部中性粒細胞動員，減少血管通透性，並透過PPARδ信號通路發揮抗憂鬱效果。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">營養補充劑</span><span class="tag">PPARδ</span><span class="tag">慢性壓力</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Treatment complexity and healthcare utilisation in bipolar disorder with comorbid borderline personality disorder: A PADRIS-PRESTO population-based registry study.</h3>
+          <p class="journal-source"></p>
+          <p>雙相情緒障礙合併邊緣型人格障礙患者顯示更高的藥物暴露、治療複雜度與精神醫療資源使用率。</p>
+          <div class="card-footer">
+            <span class="tag">雙相情緒障礙</span><span class="tag">邊緣型人格障礙</span><span class="tag">醫療資源</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">😴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Mitigating depression vulnerability: long-term prevention by sleep interventions?</h3>
+          <p class="journal-source"></p>
+          <p>探討睡眠介入是否可長期預防憂鬱症發病，特別在不明原因失眠組別顯示聯合認知行為治療與昼夜リ듬支援可降低風險。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">睡眠醫學</span><span class="tag">認知行為治療</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Costunolide orchestrates a gut bacteria-driven BSH-UBA-FXR signaling cascade to preserve the mucosal stem cell niche in irinotecan-induced intestinal mucositis.</h3>
+          <p class="journal-source"></p>
+          <p>Costunolide透過調節腸道菌群、胆汁酸代謝與FXR信號，保護腸上皮乾細胞，緩解化療誘導腸炎。</p>
+          <div class="card-footer">
+            <span class="tag">腸腦軸</span><span class="tag">益生菌</span><span class="tag">胆汁酸</span><span class="tag">腸炎</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Ginsenoside Rd targets cyclic GMP-AMP synthase to mitigate immune checkpoint inhibitor-related hepatotoxicity driven by neutrophil extracellular traps.</h3>
+          <p class="journal-source"></p>
+          <p>人參苷 Rd 透過抑制cGAS/STING通路，緩解免疫檢查點相關肝毒性，機制涉及NETs-巨噬細胞-cGAS軸。</p>
+          <div class="card-footer">
+            <span class="tag">免疫檢查點</span><span class="tag">人參苷</span><span class="tag">肝毒性</span><span class="tag">NETs</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌡️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Forsythin induces Caspase-4/11 ubiquitin-proteasome degradation to alleviate inflammatory fever.</h3>
+          <p class="journal-source"></p>
+          <p>苦参内酯透過誘導CASP4/11泛素保護降解，緩解發燒與炎症，具潛在抗發燒藥物價值。</p>
+          <div class="card-footer">
+            <span class="tag">抗發燒</span><span class="tag">苦参内酯</span><span class="tag">CASP4/11</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Benzoylpaeoniflorin attenuates cerebral ischemia/reperfusion injury by activating the APJ receptor to suppress ferroptosis via the AMPK/PPARα axis.</h3>
+          <p class="journal-source"></p>
+          <p>苯甲酰基牡丹ol苷透過啟動APJ受體，激活AMPK/PPARα軸，抑制氧化應激與鐵死亡，保護腦缺血再滲傷。</p>
+          <div class="card-footer">
+            <span class="tag">腦缺血再滲傷</span><span class="tag">苯甲酰基牡丹ol苷</span><span class="tag">AMPK/PPARα</span><span class="tag">氧化應激</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👩‍🏫</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Common questions and misconceptions about female training and nutrition: what does the scientific evidence really show?</h3>
+          <p class="journal-source"></p>
+          <p>綜述女性訓練與營餉的常見誤區與科學證據，涵蓋訓練方式、蛋白攝取、禁食、月經週期等議題。</p>
+          <div class="card-footer">
+            <span class="tag">營養補充劑</span><span class="tag">女性營養</span><span class="tag">訓練誤區</span><span class="tag">循證醫學</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Acute Onset Psychotic-Like Symptoms Following Garcinia cambogia Use: A Case Report.</h3>
+          <p class="journal-source"></p>
+          <p>個案報告指Garcinia cambogia補充劑可能誘發急性精神病樣症狀，臨床醫生應常規詢問補充劑使用史。</p>
+          <div class="card-footer">
+            <span class="tag">安全/交互作用</span><span class="tag">個案報告</span><span class="tag">Garcinia cambogia</span><span class="tag">急性精神症狀</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Patient-Reported Reasons for Complementary Medicine Use and Expectations in Swiss Outpatient Oncology Clinics: A Cross-Sectional Survey Study.</h3>
+          <p class="journal-source"></p>
+          <p>腫瘤門診患者使用互補醫療的主要動機為改善身體狀況、減少症狀與改善情緒福祉。</p>
+          <div class="card-footer">
+            <span class="tag">互補醫療</span><span class="tag">癌症患者</span><span class="tag">膳食補充劑</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Oral plant lipid nanomedicines and galactooligosaccharide remodel the gut-brain axis to alleviate colitis and neurobehavioral disorders.</h3>
+          <p class="journal-source"></p>
+          <p>口服植物脂質納米醫藥與半乳寡糖調節腦腸軸，緩解結腸炎與焦慮憂鬱様行為。</p>
+          <div class="card-footer">
+            <span class="tag">腸腦軸</span><span class="tag">納米醫藥</span><span class="tag">益生元</span><span class="tag">結腸炎</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>A precision acetate-producing probiotic alters brain metabolism, reduces neuroinflammation, and modifies brain gene expression in pre-symptomatic APOE4 mice.</h3>
+          <p class="journal-source"></p>
+          <p>精準乳酸菌干預豐富腸道乳酸菌、改善腦代謝、減少神經炎症，於預症狀APOE4小鼠中顯示延緩阿茲海默病潛力。</p>
+          <div class="card-footer">
+            <span class="tag">腸腦軸</span><span class="tag">益生菌</span><span class="tag">APOE4</span><span class="tag">阿茲海默病</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Higher daily dietary quercetin intake attenuated the association between blood cadmium and depressive symptom risk: a NHANES-based cross-sectional study and animal experimental validation.</h3>
+          <p class="journal-source"></p>
+          <p>高膳食槲皮素攝取可緩和血 cadmium 與憂鬱症風險之間的關聯，展現抗氧化與恢復元質穩態之潛力。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">槲皮素</span><span class="tag">重金屬毒性</span><span class="tag">NF-κB/NLRP3</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Effects of probiotics/synbiotic interventions on cognitive dysfunction in Alzheimer's or MCI: A systematic review and meta-analysis of randomized controlled trials.</h3>
+          <p class="journal-source"></p>
+          <p>系統評論：益生菌/協同干預可能改善認知功能（SMD=0.50），但證據等級極低，需謹慎解讀。</p>
+          <div class="card-footer">
+            <span class="tag">益生菌</span><span class="tag">認知功能</span><span class="tag">阿茲海默病</span><span class="tag">MCI</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Fortifying the stressed brain: A comprehensive review of probiotic interventions in modulating neuroinflammation, oxidative stress, and cognitive function.</h3>
+          <p class="journal-source"></p>
+          <p>益生菌在調節神經炎症、氧化應激與認知功能方面的綜述，強調預調劑意義與人體數據的不足。</p>
+          <div class="card-footer">
+            <span class="tag">益生菌</span><span class="tag">神經炎症</span><span class="tag">氧化應激</span><span class="tag">認知功能</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Randomized pilot study: oral versus colonoscopy-primed faecal microbiota transplantation for refractory hepatic encephalopathy.</h3>
+          <p class="journal-source"></p>
+          <p>比較口服與腸道預處理FMT在難治性肝性腦病中的安全性與有效性，腸道預處理組顯示認知改善信號但死亡率較高。</p>
+          <div class="card-footer">
+            <span class="tag">FMT</span><span class="tag">肝性腦病</span><span class="tag">腸道微生物移植</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Comparative Effects of Nervonic Acid Structured Triacylglycerol and Its Liposomal Formulations on Intestinal Outcomes in LPS-Challenged Mice.</h3>
+          <p class="journal-source"></p>
+          <p>比較神經鹼酸結構化三酰甘油與脂質體製劑在LPS挑戰小鼠腸道結果中的差異，脂質體版本改善效果較好。</p>
+          <div class="card-footer">
+            <span class="tag">神經鹼酸</span><span class="tag">脂質體</span><span class="tag">腸道健康</span><span class="tag">LPS</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌾</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Desert ecosystem-derived halotolerant bacterial consortia enhance wheat performance and reshape rhizosphere microbiomes under salinity stress.</h3>
+          <p class="journal-source"></p>
+          <p>沙漠鹹鹼細菌 consortium 增強小麥鹹鹼耐受性並重塑根瘤微生物群，提供生物肥料新思路。</p>
+          <div class="card-footer">
+            <span class="tag">微生物 consortium</span><span class="tag">鹽渍土壤</span><span class="tag">小麥</span><span class="tag">植物生長促進</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Biomarkers at the Psoriasis-Depression Interface: Clinical Evidence and Emerging Candidates.</h3>
+          <p class="journal-source"></p>
+          <p>綜述牛皮癩與憂鬱症之間的生物標誌物，目前仍缺乏臨床適用的預測門檻。</p>
+          <div class="card-footer">
+            <span class="tag">牛皮癩</span><span class="tag">憂鬱症</span><span class="tag">生物標誌物</span><span class="tag">跨領域</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Metal-organic frameworks as emerging platforms for plant immunomodulation and disease protection.</h3>
+          <p class="journal-source"></p>
+          <p>金屬有機框架(MOFs)在植物免疫調節與病害防護中的新興平台，探討精準藥物遷移與代謝重編程。</p>
+          <div class="card-footer">
+            <span class="tag">金屬有機框架</span><span class="tag">植物免疫</span><span class="tag">精準給藥</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Intestinal ERβ loss: A missing link between estrogen deficiency and cognitive impairment.</h3>
+          <p class="journal-source"></p>
+          <p>腸道雌激素受體β缺損連結雌激素缺乏與認知障礙，介腸腦軸在閉經認知衰減中扮演關鍵角色。</p>
+          <div class="card-footer">
+            <span class="tag">雌激素受體</span><span class="tag">腸腦軸</span><span class="tag">閉經</span><span class="tag">認知功能</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚕️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Resveratrol attenuates methylglyoxal-driven carbonyl stress and behavioral abnormalities in a schizophrenia-related mouse model.</h3>
+          <p class="journal-source"></p>
+          <p>Resveratrol降低甲醛水平、啟動Nrf2、增加谷胱甘肽，緩解羥基脫氧核糖核酸酶缺乏小鼠的羰基應激與精神分裂症相關行為缺陷。</p>
+          <div class="card-footer">
+            <span class="tag">精神分裂症</span><span class="tag">抗氧化劑</span><span class="tag">Resveratrol</span><span class="tag">羰基壓力</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🪡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Acupuncture alleviates post-stroke depression by inhibiting proline-driven ferroptosis in hippocampal neurons.</h3>
+          <p class="journal-source"></p>
+          <p>針刺透過調節脯氨酸代謝抑制海ippocampal神經元氧化應激，緩解腦卒中後憂鬱症。</p>
+          <div class="card-footer">
+            <span class="tag">腦卒中後憂鬱症</span><span class="tag">針刺</span><span class="tag">脯氨酸</span><span class="tag">氧化應激</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖼️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Oxidative Stress, Brain Antioxidant Imaging, and Cognitive Aging in Older Adults With Bipolar Disorder.</h3>
+          <p class="journal-source"></p>
+          <p>敘述性評論：雙極症老年患者氧化應激與腦抗氧化能力圖像之間的關係，強調GSH MRS的可行性與薬物調節潛力。</p>
+          <div class="card-footer">
+            <span class="tag">雙極症</span><span class="tag">氧化應激</span><span class="tag">腦成像</span><span class="tag">GSH</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Vitamin D status and suicidal behaviour: a cross-sectional study of psychiatric patients.</h3>
+          <p class="journal-source"></p>
+          <p>維生素D水平與精神病患者自殺行為之間存在顯著關聯，低水平與自殺企圖相關。</p>
+          <div class="card-footer">
+            <span class="tag">維生素D</span><span class="tag">自殺防治</span><span class="tag">精神病患者</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💪</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Vitamin D insufficiency as a nutritional stress amplifier: an evidence-weighted framework for adaptive reserve under exercise and energy-deficit stress.</h3>
+          <p class="journal-source"></p>
+          <p>維生素D不足作為情境性營養壓力放大器，窄窄適應儲備，特別在高能量消耗、低可得性狀態下。</p>
+          <div class="card-footer">
+            <span class="tag">維生素D</span><span class="tag">代謝精神醫學</span><span class="tag">能量相對缺乏</span><span class="tag">運動營養</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Vitamin D and mental health: a translational focus on substance use, mood and anxiety disorders.</h3>
+          <p class="journal-source"></p>
+          <p>綜述維生素D在物質使用、情緒與焦慮症中的角色，臨床數據顯示缺乏與負面情緒症狀相關，補充可能有益。</p>
+          <div class="card-footer">
+            <span class="tag">維生素D</span><span class="tag">情緒障礙</span><span class="tag">物質使用</span><span class="tag">翻譯研究</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📅</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Genetic and environmental predictors of seasonality and seasonal affective disorder in individuals with depression.</h3>
+          <p class="journal-source"></p>
+          <p>研究季節性情感障礙的遺傳與環境預測因子，與緯度、晝夜節律、維生素D水平等相關。</p>
+          <div class="card-footer">
+            <span class="tag">季節性情感障礙</span><span class="tag">遺傳</span><span class="tag">維生素D</span><span class="tag">季節性</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Brain functional mediation of vitamin D and development in children with autism spectrum disorder.</h3>
+          <p class="journal-source"></p>
+          <p>自閉症譜系障礙兒童中維生素D水平與腦功能、發展結果之間的關聯，特定腦功能指標介介 mediate 關係。</p>
+          <div class="card-footer">
+            <span class="tag">自閉症譜系障礙</span><span class="tag">維生素D</span><span class="tag">腦功能</span><span class="tag">發展</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Gut microbiota composition in adolescents with ADHD: associations with fatty acid and micronutrient intakes.</h3>
+          <p class="journal-source"></p>
+          <p>ADHD青少年腸道微生物組成與脂肪酸、微量營養素攝取相關，展現營養-微生物互動潛力。</p>
+          <div class="card-footer">
+            <span class="tag">ADHD</span><span class="tag">腸道微生物</span><span class="tag">ω-3脂肪酸</span><span class="tag">微量營養素</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🍛</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>A hydrophilic turmeric extract ameliorates ethanol-induced hepatic oxidative injury via CYP2E1 downregulation and Keap1 modulation.</h3>
+          <p class="journal-source"></p>
+          <p>親水性姜黃提取物透過下調CYP2E1與Keap1調節，緩解酒精誘發肝氧化傷害，具功能性食材潛力。</p>
+          <div class="card-footer">
+            <span class="tag">姜黃</span><span class="tag">酒精性肝損傷</span><span class="tag">CYP2E1</span><span class="tag">Keap1</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Curcumin-loaded mesoporous silica nanoparticles attenuate bisphenol A-induced hepatotoxicity in association with reduced K48-linked ubiquitination of CDK2.</h3>
+          <p class="journal-source"></p>
+          <p>Curcumin-loaded mesoporous silica nanoparticles透過阻斷CDK2泛素化降解，緩解双酚A誘發肝毒性，具潛在塑蕉-related liver injury治療價值。</p>
+          <div class="card-footer">
+            <span class="tag">Curcumin</span><span class="tag">双酚A</span><span class="tag">肝毒性</span><span class="tag">納米粒子</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div>
+<div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Determination of cytotoxic effect of Curcuma longa extract on MDA-MB-231 and MCF-10A cell lines.</h3>
+          <p class="journal-source"></p>
+          <p>比較Curcuma longa提取物對乳癌細胞與正常細胞的細胞毒性，顯示一定的選擇性。</p>
+          <div class="card-footer">
+            <span class="tag">Curcuma longa</span><span class="tag">细胞毒性</span><span class="tag">乳癌</span>
+            <a href="#" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">腸腦軸</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">維生素D</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:63%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">氧化應激</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">益生菌</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">精神分裂症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:38%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">代謝精神醫學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:38%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">PPAR</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">認知功能</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+<div class="topic-row">
+              <span class="topic-name">自殺防治</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">維生素D</span><span class="keyword">益生菌</span><span class="keyword">憂鬱症</span><span class="keyword">腸腦軸</span><span class="keyword">抗氧化劑</span><span class="keyword">精神分裂症</span><span class="keyword">代謝精神醫學</span><span class="keyword">PPAR</span><span class="keyword">nDNA</span><span class="keyword">Quercetin</span></div></div>
+
+  <div class="links-banner">
+    <div class="links-grid">
+      <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+        <span class="link-icon">🏥</span>
+        <span class="link-name">李政洋身心診所首頁</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+        <span class="link-icon">📧</span>
+        <span class="link-name">訂閱電子報</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+        <span class="link-icon">☕</span>
+        <span class="link-name">Buy Me a Coffee</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/supplement-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
